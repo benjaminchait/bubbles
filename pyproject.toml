@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bubbles"
+version = "0.1.0"
+description = "A local macOS CLI tool for reading iMessage and Mail.app databases"
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+bubbles = "bubbles.cli:cli"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
